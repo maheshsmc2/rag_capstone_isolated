@@ -1,0 +1,11 @@
+# virtual env
+.venv/
+__pycache__/
+
+# generated artifacts
+artifacts/
+runs/
+traces/
+
+# OS
+.DS_Store

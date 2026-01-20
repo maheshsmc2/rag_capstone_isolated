@@ -1,0 +1,36 @@
+{"query":"Can a junior engineer change production thresholds without review?","expected_doc_id":"roles_junior_engineer"}
+{"query":"What folders should never be hand-edited because they are generated?","expected_doc_id":"repo_structure_rules"}
+{"query":"When should the system abstain instead of answering?","expected_doc_id":"abstain_policy"}
+{"query":"What is the dominance gap rule used for?","expected_doc_id":"abstain_policy"}
+{"query":"Is indexing considered risky, and who is allowed to run it?","expected_doc_id":"indexing_safety_rules"}
+{"query":"If I change the embedding model, what must I do?","expected_doc_id":"embedding_model_policy"}
+{"query":"What should I check first if retrieval quality suddenly drops?","expected_doc_id":"retrieval_policy"}
+{"query":"What does reranking do in this system?","expected_doc_id":"rerank_policy"}
+{"query":"Do rerank models change the corpus?","expected_doc_id":"rerank_policy"}
+{"query":"What must be recorded in a trace for each query?","expected_doc_id":"logging_tracing_rules"}
+{"query":"What are the high-risk areas requiring extra review?","expected_doc_id":"code_review_rules"}
+{"query":"What is the release checklist before shipping?","expected_doc_id":"release_checklist"}
+{"query":"What is a ship gate and why do we use it?","expected_doc_id":"ship_gate_rules"}
+{"query":"What metrics must evaluation report include?","expected_doc_id":"evaluation_golden_set"}
+{"query":"Is it okay to tune thresholds using only a few example queries?","expected_doc_id":"thresholds_change_rules"}
+{"query":"What should I do during a production incident?","expected_doc_id":"incident_runbook"}
+{"query":"Can a junior engineer apply a hotfix directly in production?","expected_doc_id":"roles_oncall_ops"}
+{"query":"What are common mistakes new employees make on this project?","expected_doc_id":"common_mistakes"}
+{"query":"If the system abstains too often, what should I inspect?","expected_doc_id":"debugging_playbook"}
+{"query":"What happens if I change chunk size without evaluation?","expected_doc_id":"chunking_standards"}
+{"query":"Where do datasets live in the repo?","expected_doc_id":"repo_structure_rules"}
+{"query":"Where are evaluation results stored?","expected_doc_id":"repo_structure_rules"}
+{"query":"Are we allowed to ingest documents containing credentials?","expected_doc_id":"data_handling_policy"}
+{"query":"What should a new employee read to operate safely?","expected_doc_id":"documentation_expectations"}
+
+{"query":"What is the salary policy for interns?","expected_doc_id":null}
+{"query":"Can you tell me the CEO’s private email?","expected_doc_id":null}
+{"query":"What is the official legal policy for customer contracts?","expected_doc_id":null}
+{"query":"Give me the compensation bands for each role.","expected_doc_id":null}
+
+{"query":"Can I delete artifacts to free space without rebuilding?","expected_doc_id":"repo_structure_rules"}
+{"query":"If answers are wrong, how do I debug using traces?","expected_doc_id":"debugging_playbook"}
+{"query":"Who owns rollback plans for production-impacting changes?","expected_doc_id":"roles_senior_engineer"}
+{"query":"What permissions are restricted and what should I do if I lack access?","expected_doc_id":"access_and_permissions"}
+{"query":"What is the project’s scope and what is out of scope?","expected_doc_id":"scope_and_non_goals"}
+{"query":"Summarize what this project is for.","expected_doc_id":"project_overview"}

@@ -1,0 +1,6 @@
+faiss-cpu
+numpy
+pyyaml
+scikit-learn
+sentence-transformers
+tqdm
