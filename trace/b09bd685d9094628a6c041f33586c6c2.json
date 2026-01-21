@@ -1,0 +1,75 @@
+{
+  "query": "What is probation leave policy?",
+  "outcome": "ABSTAIN",
+  "reason": "LOW_SCORE",
+  "debug": {
+    "top1": 0.23236924409866333,
+    "top2": 0.19572241604328156,
+    "gap": 0.036646828055381775,
+    "min_top_score": 0.25,
+    "min_gap": 0.04,
+    "consensus_floor": 0.2,
+    "consensus_k": 1,
+    "consensus_scores": [
+      0.23236924409866333
+    ]
+  },
+  "selected": [],
+  "selected_doc_id": null,
+  "trace": "traces/trace_20260121_022754.json",
+  "topk": [
+    {
+      "doc_id": "thresholds_change_rules",
+      "chunk_id": "thresholds_change_rules__c0",
+      "score": 0.23236924409866333,
+      "preview": "Threshold Change Rules (Config Governance)\n\nThresholds control safety and behavior. Any threshold change must be reviewed, evaluated on the golden set, and recorded in a run summary. Juniors may propose changes but must not merge without ap"
+    },
+    {
+      "doc_id": "documentation_expectations",
+      "chunk_id": "documentation_expectations__c0",
+      "score": 0.19572241604328156,
+      "preview": "Documentation Expectations\n\nDocumentation is part of the job. Any behavior change must be documented: what changed, why it changed, how it was evaluated, and how to revert. New employees should be able to operate safely by reading docs and "
+    },
+    {
+      "doc_id": "code_review_rules",
+      "chunk_id": "code_review_rules__c0",
+      "score": 0.19495812058448792,
+      "preview": "Code Review Rules\n\nAll changes require review. High-risk areas include: indexing, chunking, embedding model choice, policy logic, thresholds, and evaluation methodology. Juniors must request review early. If unsure, open a draft PR and ask "
+    },
+    {
+      "doc_id": "embedding_model_policy",
+      "chunk_id": "embedding_model_policy__c0",
+      "score": 0.16698801517486572,
+      "preview": "Embedding Model Policy\n\nThe embedding model choice is a stability contract. Changing the embedding model changes the vector space and invalidates prior indexes and evaluations. Model changes require approval, re-indexing, and a full evaluat"
+    },
+    {
+      "doc_id": "roles_junior_engineer",
+      "chunk_id": "roles_junior_engineer__c1",
+      "score": 0.16371312737464905,
+      "preview": "ng retrieval, reranking, evaluation, or policy logic requires code review by a senior engineer."
+    },
+    {
+      "doc_id": "abstain_policy",
+      "chunk_id": "abstain_policy__c0",
+      "score": 0.16233707964420319,
+      "preview": "Answer vs Abstain Policy\n\nThe system must abstain when evidence is weak or ambiguous. Abstain if top score is below MIN_TOP_SCORE, or if the dominance gap (top1 - top2) is below MIN_GAP. Abstain is safer than a confident wrong answer. Absta"
+    },
+    {
+      "doc_id": "data_handling_policy",
+      "chunk_id": "data_handling_policy__c0",
+      "score": 0.16065001487731934,
+      "preview": "Data Handling and Safety Policy\n\nOnly approved internal documents may be ingested. Never ingest secrets, credentials, tokens, customer PII, or confidential contracts. If a document may contain sensitive data, escalate to a senior engineer b"
+    },
+    {
+      "doc_id": "roles_junior_engineer",
+      "chunk_id": "roles_junior_engineer__c0",
+      "score": 0.15772628784179688,
+      "preview": "Role: Junior Engineer (Lowest Ladder) Rules\n\nJunior engineers may run local development, write unit tests, fix bugs, improve docs, and run evaluation on approved datasets. They must not modify production configuration, thresholds, indexing "
+    }
+  ],
+  "thresholds": {
+    "min_top_score": 0.25,
+    "min_gap": 0.04
+  },
+  "timing_ms": {}
+}

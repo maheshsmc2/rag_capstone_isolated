@@ -198,6 +198,58 @@ def cmd_eval(args: argparse.Namespace) -> None:
     print(json.dumps({"run_dir": str(run_dir), "summary": summary}, ensure_ascii=False, indent=2))
 
 
+def run_query(
+    query: str,
+    top_k: int = 8,
+    rerank: bool = False,
+) -> Dict[str, Any]:
+    """
+    Phase 6 API entrypoint.
+    Thin wrapper around the existing CLI query path.
+    Returns a JSON-serializable dict (does not print).
+    """
+    docstore, index, meta = _load_runtime()
+
+    qvec = embed_texts([query], meta["embed_model"])
+    hits = dense_search(qvec, index, docstore, top_k=top_k)
+
+    if rerank:
+        hits = rerank_tfidf(query, hits)
+
+    t = Thresholds()
+    decision = decide(hits, t)
+
+    selected = _selected_payload(decision.selected)
+    outcome = _normalize_outcome(decision.outcome, selected)
+    selected_doc_id = _selected_doc_id(selected)
+
+    trace_path = write_trace(query, hits, decision)
+
+    return {
+        "query": query,
+        "outcome": outcome,
+        "reason": decision.reason,
+        "debug": decision.debug,
+        "selected": selected,
+        "selected_doc_id": selected_doc_id,
+        "trace": str(trace_path),
+        "topk": [
+            {
+                "doc_id": getattr(h, "doc_id", None),
+                "chunk_id": getattr(h, "chunk_id", None),
+                "score": getattr(h, "score", None),
+                "preview": (getattr(h, "text", "") or "")[:240],
+            }
+            for h in (hits or [])
+        ],
+        "thresholds": {
+            "min_top_score": float(getattr(t, "min_top_score")),
+            "min_gap": float(getattr(t, "min_gap")),
+        },
+        "timing_ms": {},
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
