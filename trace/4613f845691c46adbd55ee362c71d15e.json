@@ -1,0 +1,84 @@
+{
+  "query": "What are the rules for changing thresholds?",
+  "outcome": "ANSWER",
+  "reason": "OK",
+  "debug": {
+    "top1": 0.7350356578826904,
+    "top2": 0.36437398195266724,
+    "gap": 0.3706616759300232,
+    "min_top_score": 0.25,
+    "min_gap": 0.04,
+    "consensus_floor": 0.2,
+    "consensus_k": 3,
+    "consensus_scores": [
+      0.7350356578826904,
+      0.36437398195266724,
+      0.34594279527664185
+    ]
+  },
+  "selected": [
+    {
+      "doc_id": "thresholds_change_rules",
+      "chunk_id": "thresholds_change_rules__c0",
+      "score": 0.7350356578826904,
+      "preview": "Threshold Change Rules (Config Governance)\n\nThresholds control safety and behavior. Any threshold change must be reviewed, evaluated on the golden set, and recorded in a run summary. Juniors may propose changes but must not merge without ap"
+    }
+  ],
+  "selected_doc_id": "thresholds_change_rules",
+  "trace": "traces/trace_20260122_005601.json",
+  "topk": [
+    {
+      "doc_id": "thresholds_change_rules",
+      "chunk_id": "thresholds_change_rules__c0",
+      "score": 0.7350356578826904,
+      "preview": "Threshold Change Rules (Config Governance)\n\nThresholds control safety and behavior. Any threshold change must be reviewed, evaluated on the golden set, and recorded in a run summary. Juniors may propose changes but must not merge without ap"
+    },
+    {
+      "doc_id": "code_review_rules",
+      "chunk_id": "code_review_rules__c0",
+      "score": 0.36437398195266724,
+      "preview": "Code Review Rules\n\nAll changes require review. High-risk areas include: indexing, chunking, embedding model choice, policy logic, thresholds, and evaluation methodology. Juniors must request review early. If unsure, open a draft PR and ask "
+    },
+    {
+      "doc_id": "ship_gate_rules",
+      "chunk_id": "ship_gate_rules__c0",
+      "score": 0.34594279527664185,
+      "preview": "Ship Gate Rules\n\nA change is shippable only if it meets system-level gates such as acceptable false answer rate and acceptable false abstain rate. Ship gates prevent regressions. If a change improves hit@1 but increases false answers, it sh"
+    },
+    {
+      "doc_id": "evaluation_golden_set",
+      "chunk_id": "evaluation_golden_set__c0",
+      "score": 0.3046420216560364,
+      "preview": "Evaluation Golden Set Rules\n\nThe golden set is a fixed list of queries with expected documents. It is used for reproducible evaluation. When adding new documents or changing core logic, you must re-run evaluation and compare hit@k, mean ran"
+    },
+    {
+      "doc_id": "abstain_policy",
+      "chunk_id": "abstain_policy__c0",
+      "score": 0.2825988829135895,
+      "preview": "Answer vs Abstain Policy\n\nThe system must abstain when evidence is weak or ambiguous. Abstain if top score is below MIN_TOP_SCORE, or if the dominance gap (top1 - top2) is below MIN_GAP. Abstain is safer than a confident wrong answer. Absta"
+    },
+    {
+      "doc_id": "chunking_standards",
+      "chunk_id": "chunking_standards__c0",
+      "score": 0.2515064477920532,
+      "preview": "Chunking Standards and Guardrails\n\nChunk size should preserve coherent meaning. Do not change chunk size or overlap without a documented experiment because it impacts retrieval, evaluation comparability, and trace interpretability. If chunk"
+    },
+    {
+      "doc_id": "indexing_safety_rules",
+      "chunk_id": "indexing_safety_rules__c0",
+      "score": 0.2270311713218689,
+      "preview": "Indexing Safety Rules (High Risk Operation)\n\nIndex building and re-indexing are high-risk operations because they invalidate retrieval consistency and can break reproducibility. Indexing must only run in isolated environments. Junior engine"
+    },
+    {
+      "doc_id": "rerank_policy",
+      "chunk_id": "rerank_policy__c0",
+      "score": 0.22003749012947083,
+      "preview": "Rerank Policy\n\nReranking refines top candidates using a more expensive scoring model. Reranking is optional but recommended for ambiguous queries. Rerank must not change the underlying corpus; it only re-orders candidates. If rerank is enab"
+    }
+  ],
+  "thresholds": {
+    "min_top_score": 0.25,
+    "min_gap": 0.04
+  },
+  "timing_ms": {}
+}
