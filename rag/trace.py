@@ -7,10 +7,18 @@ from .config import TRACES_DIR
 from .retrieve import Hit
 from .policy import Decision
 
+
 def now_ts() -> str:
     return time.strftime("%Y%m%d_%H%M%S")
 
-def write_trace(query: str, hits: List[Hit], decision: Decision, *, trace_id: Optional[str] = None) -> Path:
+
+def write_trace(
+    query: str,
+    hits: List[Hit],
+    decision: Decision,
+    *,
+    trace_id: Optional[str] = None,
+) -> str:
     TRACES_DIR.mkdir(parents=True, exist_ok=True)
     trace_id = trace_id or now_ts()
 
@@ -24,8 +32,9 @@ def write_trace(query: str, hits: List[Hit], decision: Decision, *, trace_id: Op
                 "doc_id": h.doc_id,
                 "score": h.score,
                 "text_preview": h.text[:180],
-                "meta": h.meta
-            } for h in hits
+                "meta": h.meta,
+            }
+            for h in hits
         ],
         "decision": {
             "outcome": decision.outcome,
@@ -34,10 +43,10 @@ def write_trace(query: str, hits: List[Hit], decision: Decision, *, trace_id: Op
             "selected": [
                 {"chunk_id": h.chunk_id, "doc_id": h.doc_id, "score": h.score}
                 for h in decision.selected
-            ]
-        }
+            ],
+        },
     }
 
     path = TRACES_DIR / f"trace_{trace_id}.json"
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    return path
+    return trace_id

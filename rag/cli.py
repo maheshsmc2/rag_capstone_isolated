@@ -123,7 +123,7 @@ def cmd_query(args: argparse.Namespace) -> None:
     outcome = _normalize_outcome(decision.outcome, selected)
     selected_doc_id = _selected_doc_id(selected)
 
-    trace_path = write_trace(args.query, hits, decision)
+    trace_id = write_trace(args.query, hits, decision)
 
     print(
         json.dumps(
@@ -134,7 +134,7 @@ def cmd_query(args: argparse.Namespace) -> None:
                 "debug": decision.debug,
                 "selected": selected,
                 "selected_doc_id": selected_doc_id,
-                "trace": str(trace_path),
+                "trace": trace_id,
             },
             ensure_ascii=False,
             indent=2,
@@ -223,7 +223,7 @@ def run_query(
     outcome = _normalize_outcome(decision.outcome, selected)
     selected_doc_id = _selected_doc_id(selected)
 
-    trace_path = write_trace(query, hits, decision)
+    trace_id = write_trace(query, hits, decision)
 
     return {
         "query": query,
@@ -232,7 +232,7 @@ def run_query(
         "debug": decision.debug,
         "selected": selected,
         "selected_doc_id": selected_doc_id,
-        "trace": str(trace_path),
+        "trace_id": trace_id,
         "topk": [
             {
                 "doc_id": getattr(h, "doc_id", None),

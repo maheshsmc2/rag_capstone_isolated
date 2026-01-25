@@ -7,15 +7,24 @@ from .config import Thresholds
 from .retrieve import Hit
 
 
+
+
 @dataclass
 class Decision:
-    outcome: str                  # "ANSWER" | "ABSTAIN"
+    outcome: str  # "ANSWER" | "ABSTAIN"
     selected: List[Hit]
-    reason: str                   # "OK" | "CONSENSUS" | "LOW_SCORE" | "AMBIGUOUS" | "NO_RETRIEVAL"
+    reason: str   # "OK" | "CONSENSUS" | "LOW_SCORE" | "AMBIGUOUS" | "NO_RETRIEVAL"
     debug: Dict[str, Any]
 
 
+def same_family(a: str, b: str) -> bool:
+    """Very small topic-consistency heuristic based on doc_id prefix."""
+    return a.split("_", 1)[0] == b.split("_", 1)[0]
+
+
 def decide(hits: List[Hit], t: Thresholds) -> Decision:
+    
+
     """
     Policy goal:
     - Abstain when evidence is weak or ambiguous.
@@ -25,7 +34,6 @@ def decide(hits: List[Hit], t: Thresholds) -> Decision:
     Invariant:
     - outcome="ANSWER" only when selected is non-empty.
     """
-
     if not hits:
         return Decision(
             outcome="ABSTAIN",
@@ -40,27 +48,25 @@ def decide(hits: List[Hit], t: Thresholds) -> Decision:
     top1_score = float(top1.score)
     top2_score = float(top2.score) if top2 is not None else None
 
-    # Base gates (your original logic)
+    # Base gate 1: minimum top score
     top_ok = top1_score >= t.min_top_score
 
+    # Base gate 2: dominance gap (top1 - top2)
     gap = None
     gap_ok = True
     if top2 is not None:
         gap = top1_score - float(top2.score)
         gap_ok = gap >= t.min_gap
 
-    # ---- NEW: Consensus rule (reduces false abstains) ----
+    # ---- Consensus rule (reduces false abstains) ----
     # If we have >=2 medium-confidence hits among top-3, treat that as "enough evidence"
-    # even if dominance gap is small.
-    #
-    # Why 0.8? It allows "close scores" scenarios (process questions) while still
-    # rejecting very weak retrieval (e.g., hallucination-prone).
+    # even if dominance gap is small. This is useful for process/guidance questions.
     consensus_floor = t.min_top_score * 0.8
     topN = hits[:3]
     consensus_hits = [h for h in topN if float(h.score) >= consensus_floor]
     consensus_ok = len(consensus_hits) >= 2
 
-    debug = {
+    debug: Dict[str, Any] = {
         "top1": top1_score,
         "top2": top2_score,
         "gap": gap,
@@ -71,7 +77,7 @@ def decide(hits: List[Hit], t: Thresholds) -> Decision:
         "consensus_scores": [float(h.score) for h in consensus_hits],
     }
 
-    # If top1 itself is below threshold, we abstain no matter what.
+    # If top1 itself is below threshold, abstain no matter what.
     if not top_ok:
         return Decision(
             outcome="ABSTAIN",
@@ -80,7 +86,7 @@ def decide(hits: List[Hit], t: Thresholds) -> Decision:
             debug=debug,
         )
 
-    # If gap is strong, behave like before: answer with top1.
+    # If dominance gap is strong, answer with top1.
     if gap_ok:
         return Decision(
             outcome="ANSWER",
@@ -89,18 +95,29 @@ def decide(hits: List[Hit], t: Thresholds) -> Decision:
             debug=debug,
         )
 
-    # Gap is weak (ambiguous). Use consensus to decide.
+    # Gap is weak (ambiguous). Use consensus + family consistency guard.
     if consensus_ok:
-        # Return 2 supporting hits (more helpful + reduces abstain)
-        # Keep them in score order as they came in.
-        selected = consensus_hits[:2]
+        a, b = consensus_hits[0], consensus_hits[1]
+        family_ok = (a.doc_id == b.doc_id) or same_family(a.doc_id, b.doc_id)
+        debug.update({"family_ok": family_ok, "family_a": a.doc_id, "family_b": b.doc_id})
+
+        if family_ok:
+            return Decision(
+                outcome="ANSWER",
+                selected=[a, b],
+                reason="CONSENSUS",
+                debug=debug,
+            )
+
+        # Not topically consistent -> treat as ambiguous
         return Decision(
-            outcome="ANSWER",
-            selected=selected,
-            reason="CONSENSUS",
+            outcome="ABSTAIN",
+            selected=[],
+            reason="AMBIGUOUS",
             debug=debug,
         )
 
+    # Final fallback: ambiguous and no consensus
     return Decision(
         outcome="ABSTAIN",
         selected=[],

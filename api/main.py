@@ -1,10 +1,7 @@
 from fastapi import FastAPI
 from api.schemas import QueryRequest, QueryResponse
-from runtime.trace import write_trace
 from runtime.summary import load_latest_summary
-
-# IMPORTANT: import your existing runner
-from rag.cli import run_query   # ← adjust if name differs
+from rag.cli import run_query
 
 app = FastAPI(title="RAG Capstone API", version="v1")
 
@@ -20,13 +17,7 @@ def query(req: QueryRequest):
         query=req.query,
         top_k=req.top_k,
     )
-
-    trace_id = write_trace(decision)
-
-    return {
-        "trace_id": trace_id,
-        **decision,
-    }
+    return QueryResponse(**decision)
 
 
 @app.get("/eval/summary")

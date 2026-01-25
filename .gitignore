@@ -1,11 +1,10 @@
 # virtual env
 .venv/
-__pycache__/
-
-# generated artifacts
-artifacts/
-runs/
+# local runtime outputs
 traces/
-
-# OS
+trace/
+runs/
+artifacts/
+__pycache__/
+*.pyc
 .DS_Store

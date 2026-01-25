@@ -126,3 +126,31 @@ def write_run(per_query: List[Dict[str, Any]], summary: Dict[str, Any]) -> Path:
         encoding="utf-8",
     )
     return run_dir
+
+
+def main() -> None:
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", type=str, required=True)
+    parser.add_argument("--artifacts", type=str, required=True)
+    parser.add_argument("--out", type=str, default="", help="Optional output run dir name (else timestamp).")
+    args = parser.parse_args()
+
+    t = Thresholds()
+    eval_rows = load_eval(Path(args.data))
+
+    # ---- IMPORTANT: produce per_query by running your pipeline ----
+    # You already have code that generates per-query rows (since runs/* exists).
+    # We will plug that function here once we locate it.
+    per_query = build_per_query(eval_rows=eval_rows, artifacts_dir=Path(args.artifacts), t=t)
+    # --------------------------------------------------------------
+
+    summary = run_eval(per_query, t)
+    run_dir = write_run(per_query, summary)
+
+    print(f"[eval] wrote run to: {run_dir}")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
